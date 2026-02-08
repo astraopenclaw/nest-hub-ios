@@ -1,0 +1,42 @@
+name: Build iOS App
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install XcodeGen
+      run: brew install xcodegen
+
+    - name: Generate Xcode Project
+      run: xcodegen generate
+
+    - name: Build App (Unsigned)
+      run: |
+        xcodebuild -project NestHub.xcodeproj \
+          -scheme NestHub \
+          -sdk iphoneos \
+          -configuration Release \
+          CODE_SIGN_IDENTITY="" \
+          CODE_SIGNING_REQUIRED=NO \
+          CODE_SIGNING_ALLOWED=NO \
+          clean build \
+          -archivePath build/NestHub.xcarchive archive
+
+    - name: Package IPA
+      run: |
+        mkdir -p build/Payload
+        cp -R build/NestHub.xcarchive/Products/Applications/NestHub.app build/Payload/
+        cd build && zip -r NestHub.ipa Payload
+
+    - name: Upload IPA
+      uses: actions/upload-artifact@v3
+      with:
+        name: NestHub-iOS9
+        path: build/NestHub.ipa

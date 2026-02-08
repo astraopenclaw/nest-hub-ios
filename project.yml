@@ -1,0 +1,15 @@
+name: NestHub
+options:
+  bundleIdPrefix: com.openclaw
+  deploymentTarget:
+    iOS: "9.0"
+targets:
+  NestHub:
+    type: application
+    platform: iOS
+    sources: [NestHub/Sources]
+    info:
+      path: NestHub/Info.plist
+      properties:
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UILaunchStoryboardName: LaunchScreen
