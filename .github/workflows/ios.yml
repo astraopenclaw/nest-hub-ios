@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-12
 
     steps:
     - uses: actions/checkout@v4
@@ -23,6 +23,7 @@ jobs:
           -scheme NestHub \
           -sdk iphoneos \
           -configuration Release \
+          -arch armv7 \
           CODE_SIGN_IDENTITY="" \
           CODE_SIGNING_REQUIRED=NO \
           CODE_SIGNING_ALLOWED=NO \
